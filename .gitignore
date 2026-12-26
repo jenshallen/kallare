@@ -1,3 +1,5 @@
 data/
 *.plain.json
 __pycache__/
+dist/
+.wrangler/

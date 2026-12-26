@@ -1,0 +1,7 @@
+{
+  // Cloudflare-versionen av vinkällaren. Bygget lägger de filer som ska visas i dist/.
+  "name": "kallare",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node cloudflare/bygg.mjs" },
+  "assets": { "directory": "./dist" }
+}
