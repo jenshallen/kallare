@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><title>En lista till dig</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="En lista till dig"><meta property="og:description" content="Öppna och bocka av i mobilen"><meta property="og:image" content="https://jenshallen.github.io/kallare/lista/bild.png">
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data:">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121118);--ink:light-dark(#17151f,#f3f1f8);--mute:light-dark(#625e70,#aaa5b8);--soft:light-dark(#f3f2f7,#1f1d28)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid var(--dc);outline-offset:2px}[hidden]{display:none!important}
+.pine{--c:#0f5c46;--t:#fff}.cobalt{--c:#2446e0;--t:#fff}.coral{--c:#ff7a5f;--t:#2a0a03}.sun{--c:#ffc640;--t:#2b1d00}.plum{--c:#6b2a63;--t:#fff}.sky{--c:#a9dcff;--t:#06263d}.night{--c:#2b2940;--t:#fff}.rose{--c:#ffb3c7;--t:#3d0717}
+.w{max-width:680px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header{background:var(--c,#0f5c46);color:var(--t,#fff);position:relative;overflow:hidden;padding-top:env(safe-area-inset-top)}
+header svg{position:absolute;right:-14px;bottom:-40px;width:210px;height:210px;opacity:.24}
+h1{font-size:clamp(32px,9vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;padding:44px 0 22px;position:relative;max-width:12ch;overflow-wrap:anywhere}h1 small{color:inherit;font-size:18px;font-weight:500;letter-spacing:0;margin-top:8px}
+#tabs{display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none}#tabs button{flex:none;min-height:48px;padding:0 16px;border-radius:14px 14px 0 0;font-weight:600;background:color-mix(in srgb,var(--t) 16%,transparent)}#tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
+.st{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;font-weight:600}.st button{color:var(--dk);min-height:44px}
+.bar{height:8px;border-radius:8px;background:var(--soft);margin:4px 0 14px}.bar i{display:block;height:100%;border-radius:8px;background:var(--dc);transition:width .25s}
+ul{list-style:none;margin:0;padding:0}.i{display:grid;grid-template-columns:44px 1fr;width:100%;text-align:left;padding:11px 0;align-items:start;min-height:52px}
+.i::before{content:"";width:28px;height:28px;border-radius:9px;border:2px solid var(--mute)}
+.i[aria-checked=true]{color:var(--mute);text-decoration:line-through}.i[aria-checked=true]::before{border-color:var(--dc);background:var(--dc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/86%}
+h2{font-size:20px;margin:22px 0 2px;color:var(--dk)}.b{display:grid;grid-template-columns:24px 1fr;padding:6px 0}.b::before{content:"";width:8px;height:8px;border-radius:8px;background:var(--dc);margin-top:10px}.p{margin:4px 0 8px;color:var(--mute)}small{display:block;color:var(--mute);font-size:15px}
+footer{padding:26px 0 calc(40px + env(safe-area-inset-bottom))}.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--dc);color:#fff;font-weight:600;text-decoration:none}footer p{color:var(--mute);font-size:15px;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1>Hämtar listan…</h1><div id="tabs" role="tablist"></div></div></header>
+<main class="w"><div class="st"><span id="left"></span><button id="hide"></button></div><div class="bar"><i></i></div><ul id="l"></ul>
+<footer hidden><a class="btn" target="_blank" rel="noopener">Berätta på WhatsApp hur det går</a><p>Det du bockar av sparas i den här mobilen. Öppna samma länk för att fortsätta.</p></footer></main>
+<script>{
+const I={
+lista:'<path d="M12 6h24a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4zm3 9v4h4v-4zm8 0v4h11v-4zm-8 9v4h4v-4zm8 0v4h11v-4zm-8 9v4h4v-4zm8 0v4h11v-4z" fill-rule="evenodd"/>',
+inkorg:'<path d="M12 7h24l7 19v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V26zm3 5-5 14h8a6 6 0 0 0 12 0h8l-5-14z" fill-rule="evenodd"/>',
+gran:'<path d="M24 3l10 13h-5l9 11h-6l9 11H7l9-11h-6l9-11h-5zM21 39h6v6h-6z"/>',
+bil:'<path d="M13 11h22a4 4 0 0 1 3.700 2.500L42 22a5 5 0 0 1 3 5v11h-7v-4H10v4H3V27a5 5 0 0 1 3-5l3.300-8.500A4 4 0 0 1 13 11zm.5 4L11 22h26l-2.500-7zM11 25.500a2.700 2.700 0 1 0 .01 0zm26 0a2.700 2.700 0 1 0 .01 0z" fill-rule="evenodd"/>',
+hem:'<path d="M24 5l20 18h-5v19H28V30h-8v12H9V23H4z"/>',
+resa:'<path d="M21 5a3 3 0 0 1 6 0v13l18 11v5l-18-6v10l6 4v3l-9-2-9 2v-3l6-4V28L3 34v-5l18-11z"/>',
+mat:'<path d="M10 4h3v13h2V4h3v13h2V4h3v15a6.500 6.500 0 0 1-4 6v19h-5V25a6.500 6.500 0 0 1-4-6zM35 4c4 2 5 9 5 14 0 4-1 6-3 7v19h-5V4z"/>',
+jobb:'<path d="M18 6h12a3 3 0 0 1 3 3v4h8a3 3 0 0 1 3 3v9H4v-9a3 3 0 0 1 3-3h8V9a3 3 0 0 1 3-3zm1 4v3h10v-3zM4 28h16v4h8v-4h16v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill-rule="evenodd"/>',
+pengar:'<path d="M5 30h8v13H5zM16 22h8v21h-8zM27 26h8v17h-8zM38 12h6v31h-6zM5 20 19 9l9 7L41 3l3 3-16 16-9-7L8 24z"/>',
+present:'<path d="M5 15h38v9H5zM8 27h14v17H8zM26 27h14v17H26zM24 14c-9 0-13-3-12-7 2-5 10-1 12 7 2-8 10-12 12-7 1 4-3 7-12 7z"/>',
+familj:'<path d="M15 5a6 6 0 1 0 .01 0zM33 5a6 6 0 1 0 .01 0zM5 24a6 6 0 0 1 6-6h8a6 6 0 0 1 5 2.500A6 6 0 0 1 29 18h8a6 6 0 0 1 6 6v18H31V32a7 7 0 0 0-14 0v10H5z"/><path d="M24 27a4 4 0 1 0 .01 0zM19 37h10v6H19z"/>',
+hälsa:'<path d="M24 43C-6 24 8 3 24 14 40 3 54 24 24 43z"/>',
+stjärna:'<path d="M24 3l6.500 13.500L45 18.500 34.500 29 37 44l-13-7-13 7 2.500-15L3 18.500l14.500-2z"/>'};
+const TONE={pine:['#0f7a5b','#0f5c46','#6fdcb8'],cobalt:['#2446e0','#2446e0','#9db0ff'],coral:['#d6452a','#b23319','#ff9d88'],sun:['#a86a00','#855400','#ffc640'],plum:['#93418a','#6b2a63','#eaa6e1'],sky:['#1c77b0','#0f5c8c','#a9dcff'],night:['#5a5590','#2b2940','#c3bff0'],rose:['#c43a63','#a32449','#ffb3c7']};
+
+const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let P,K,S={},at=0,hid=false;
+const key=(d,i)=>d.n+'|'+i[1],save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const on=(d,i)=>S[key(d,i)]??!!i[2];
+async function read(s){const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())}
+function draw(){const d=P.d[at],l=$('#l'),T=d.i.filter(i=>i[0]==='t'),n=T.filter(i=>on(d,i)).length;
+  $('#tabs').replaceChildren(...(P.d.length>1?P.d.map((x,j)=>{const b=mk('button','',x.n);b.role='tab';b.setAttribute('aria-selected',j===at);b.onclick=()=>{at=j;draw()};return b}):[]));
+  $('.st').hidden=$('.bar').hidden=!T.length;$('#left').textContent=n===T.length?'Allt klart!':(T.length-n)+' kvar av '+T.length;$('.bar i').style.width=(T.length?100*n/T.length:0)+'%';
+  $('#hide').hidden=!n;$('#hide').textContent=hid?'Visa avbockade':'Göm avbockade';
+  l.replaceChildren(...d.i.filter(i=>!(hid&&i[0]==='t'&&on(d,i))).map(i=>{const li=mk('li');let e;
+    if(i[0]==='t'){e=mk('button','i');e.role='checkbox';e.setAttribute('aria-checked',on(d,i));e.append(mk('span','',i[1]));e.onclick=()=>{S[key(d,i)]=!on(d,i);save();const k=e.textContent;draw();[...l.querySelectorAll('.i')].find(x=>x.textContent===k)?.focus({preventScroll:true})}}
+    else if(i[0]==='h')e=mk('h2','',i[1]);else if(i[0]==='b'){e=mk('div','b');e.append(mk('span','',i[1]))}else e=mk('p','p',i[1]);
+    if(i[3])(e.querySelector('span')||e).append(mk('small','',i[3]));li.append(e);return li}));
+  const L=T.filter(i=>!on(d,i)).map(i=>'☐ '+i[1]);$('footer').hidden=!T.length;$('footer a').href='https://wa.me/?text='+encodeURIComponent('*'+d.n+'*\n'+(L.length?n+' av '+T.length+' klart. Kvar:\n'+L.join('\n'):'Allt är klart!'))}
+$('#hide').onclick=()=>{hid=!hid;draw()};
+async function start(){try{P=await read(location.hash.slice(1));if(!Array.isArray(P.d)||!P.d.length)throw 0;K='lista.'+P.n;try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}at=0;
+    const c=TONE[P.c]?P.c:'pine',t=TONE[c];$('header').className=c;document.title=P.n;$('h1').textContent=P.n;if(P.d.length===1&&P.d[0].n!==P.n){$('h1').textContent=P.d[0].n;$('h1').append(mk('small','',P.n))}$('header svg')?.remove();$('header').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">'+(Object.hasOwn(I,P.i)?I[P.i]:I.lista)+'</svg>');
+    document.body.style.cssText='--dc:'+t[0]+';--dk:light-dark('+t[1]+','+t[2]+')';draw()}
+  catch{$('h1').textContent='Listan gick inte att öppna';$('.st').hidden=$('.bar').hidden=true;$('#l').replaceChildren(mk('li','p',location.hash.length>9?'Länken verkar vara avklippt, eller så behöver mobilen uppdateras. Be om listan som text i stället.':'Öppna hela länken som du fick i meddelandet.'))}}
+addEventListener('hashchange',start);start();
+}</script></body></html>
